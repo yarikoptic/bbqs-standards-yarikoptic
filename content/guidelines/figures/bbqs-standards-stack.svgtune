@@ -50,6 +50,6 @@ layers style=opacity:1
 layer label:re=^ontologies$ style=display:inline
 %save ontologies
 
-# What still needs a standard: the whole figure
+# What has no dedicated standard yet: the whole figure
 layer label:re=^gaps$ style=display:inline
 %save gaps
