@@ -93,6 +93,7 @@ There are several key NIH Brain Initiative data standards that are relevant for 
 * BIDS Validator: [https://bids-standard.github.io/bids-validator/](https://bids-standard.github.io/bids-validator/)
 * BIDS Extension Proposals: [https://bids.neuroimaging.io/get_involved.html#extending-the-bids-specification](https://bids.neuroimaging.io/get_involved.html#extending-the-bids-specification)
 * Storing behavioral data in BIDS: [https://bids-specification.readthedocs.io/en/stable/modality-specific-files/behavioral-experiments.html](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/behavioral-experiments.html)
+* Organizing all the data of a study as a BIDS study dataset: [https://bids-specification.readthedocs.io/en/stable/common-principles.html#study-dataset](https://bids-specification.readthedocs.io/en/stable/common-principles.html#study-dataset)
 * BIDS Apps (analysis pipelines that work with BIDS datasets): [https://bids-apps.neuroimaging.io/](https://bids-apps.neuroimaging.io/)
 
 **Getting help:** For generic BIDS-related questions use the [NeuroStars](https://neurostars.org/tags/bids) Discourse Forum, under the `bids` tag. For specific questions and issues, open an [issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) on the relevant BIDS GitHub repositories.
@@ -371,6 +372,8 @@ NWB supports a variety of options for integrating custom metadata and new data t
 
 * **Combining multiple standards** may be necessary for complex experiments that involve multiple data modalities. For example, a study that includes both neuroimaging and electrophysiology data may use BIDS for the neuroimaging data and NWB for the electrophysiology data, with appropriate links between the two.
   * There are also some ongoing efforts to support integration of BIDS and NWB. BIDS already allows NWB files for iEEG, and [BEP032](https://bids.neuroimaging.io/extensions/beps/bep_032.html) (not yet part of a BIDS release) would allow microelectrode electrophysiology data in NWB files as part of BIDS.
+
+* **Keeping all the data of a study together** is possible with a BIDS [study dataset](https://bids-specification.readthedocs.io/en/stable/common-principles.html#study-dataset) (since BIDS version 1.10.1): one folder structure that holds the source data of a study in its original formats, the data converted to BIDS, and derived (processed) data. The [BBQS study template](https://github.com/brain-bbqs/study-template), still in development, is a starting point for setting up such a dataset for a study that will be deposited in the EMBER archive. A study dataset is built around one BIDS dataset and does not define where data in other standards, such as NWB files in the DANDI layout or a Psych-DS dataset, belong.
 
 * **Data validation** is recommended to ensure compliance with the chosen standard. Most standards provide validation tools that can be used to check if a dataset conforms to the standard.
   * BIDS Validator: [https://bids-standard.github.io/bids-validator/](https://bids-standard.github.io/bids-validator/)
